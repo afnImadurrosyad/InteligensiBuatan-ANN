@@ -1,0 +1,31 @@
+# Virtual environment (dibuat lokal, tidak ikut dipush)
+ib-env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Cadangan lokal saat mengedit file
+.backup/
+*.bak
+*.orig
+
+# File sementara notebook
+.ipynb_checkpoints/
+.ipynb_checkpoints/
+.jupyter
+
+# Artefak besar yang bisa dibuat ulang
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+*.pkl
+*.joblib
+*.parquet
+*.sav
+*.model
+*.weights.h5
