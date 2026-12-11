@@ -1,0 +1,7 @@
+model,epoch,akurasi,precision,recall,f1,roc_auc,pr_auc
+"EXP-1 Baseline (pw=1.0, th=0.50)",8,0.8669,0.5999,0.1347,0.22,0.8296,0.4348
+EXP-2 Threshold (th=0.23),8,0.8112,0.3875,0.6108,0.4742,0.8296,0.4348
+EXP-3 Cost-Sensitive (pw=2.5),3,0.8265,0.4094,0.555,0.4712,0.8298,0.4336
+EXP-4 Cost-Sensitive (pw=6.18),19,0.7369,0.3169,0.769,0.4488,0.8284,0.4318
+EXP-5 Random Oversampling 50:50,6,0.7407,0.3201,0.7664,0.4516,0.828,0.4305
+EXP-6 DeepANN+Interaksi (pw=2.5),18,0.8278,0.4114,0.5483,0.4701,0.83,0.4362

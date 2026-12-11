@@ -33,8 +33,8 @@ Dataset diunduh **langsung dari UCI** melalui `ucimlrepo` (tanpa Kaggle, tanpa f
 
 ## Metode dan eksperimen
 
-- **Praproses:** split stratified 80/20, undersampling kelas mayoritas untuk latih 50:50 (CDC), validasi internal 10 persen dipisah sebelum standardisasi, `StandardScaler` hanya di-fit pada data latih.
-- **Pelatihan CDC:** tepat 100 epoch tanpa early stopping; checkpoint dengan akurasi validasi terbaik yang dievaluasi pada data test. Notebook Dry Bean memakai konfigurasi early stopping tersendiri.
+- **Praproses:** split stratified 80/20, data latih penuh tanpa undersampling pada `ModelANN_CDC.ipynb` dan `ModelANN_PyTorch_CDC.ipynb`, validasi internal 10 persen dipisah sebelum standardisasi, `StandardScaler` / standardisasi manual hanya di-fit pada data latih.
+- **Pelatihan CDC:** `ModelANN_CDC.ipynb` dilatih pada data penuh (`alpha=0.001`), sedangkan `ModelANN_PyTorch_CDC.ipynb` dilatih **100 epoch** di GPU (`cuda`, mini-batch `1024`, `weight_decay=0.001`); checkpoint dengan akurasi validasi terbaik yang dievaluasi pada data test untuk menghindari overfitting. Notebook Dry Bean memakai konfigurasi early stopping tersendiri.
 - **Eksperimen (masing-masing notebook):**
   1. Baseline: hidden layer `(100,)`
   2. Lebih dalam: `(128, 64)`
@@ -47,8 +47,10 @@ Dataset diunduh **langsung dari UCI** melalui `ucimlrepo` (tanpa Kaggle, tanpa f
 | Notebook | Model/konfigurasi | Akurasi | F1 | ROC-AUC |
 |---|---|---|---|---|
 | Dry Bean (sklearn, run sebelumnya) | DB-1 Baseline (100,) | 0,9258 | 0,9366 (macro) | - |
-| CDC (sklearn, 100 epoch, checkpoint validasi) | CDC-1 Baseline (100,) | 0,7267 | 0,4407 | 0,8239 |
-| CDC (PyTorch, 100 epoch, checkpoint validasi) | PY-3 Kurang fitur (100,) | 0,7247 | 0,4375 | 0,8188 |
+| CDC (sklearn, 30 epoch data penuh, checkpoint validasi) | CDC-3 Kurang fitur (100,) | 0,8661 | 0,2763 | 0,8248 |
+| CDC (sklearn, 30 epoch data penuh, th=0,30) | CDC-1 Baseline (100,) | 0,8308 | 0,4555 | 0,8266 |
+| CDC (PyTorch GPU, 100 epoch, checkpoint validasi) | PY-2 Dalam (128, 64) | 0,8670 | 0,2293 | 0,8307 |
+| CDC (PyTorch GPU, 100 epoch, th=0,30) | PY-1 Baseline (100,) | 0,8380 | 0,4606 | 0,8306 |
 
 Riwayat per epoch untuk setiap eksperimen diekspor ke folder `hasil/`.
 
